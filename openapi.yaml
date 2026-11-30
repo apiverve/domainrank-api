@@ -1,0 +1,92 @@
+openapi: 3.0.4
+info:
+  title: Domain Rank
+  description: >-
+    Domain Rank returns the popularity rank of a domain among 145 million
+    registered domains, measured by harmonic centrality in Common Crawl's open
+    web graph, with its percentile, band and the crawl it came from. Paid plans
+    add the PageRank position, hosts crawled, and a backlink rank from referring
+    subnets with its TLD rank, previous rank and change, plus referring subnet
+    and IP counts. Subdomains and URLs resolve to their registered domain.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/domainrank:
+    get:
+      summary: Domain Rank
+      description: >-
+        Get the popularity rank of a domain in the open web graph, with its
+        percentile, band and backlink rank
+      operationId: domainrank
+      parameters:
+        - name: domain
+          in: query
+          schema:
+            type: string
+          required: true
+          description: >-
+            Domain, hostname or web address, for example wikipedia.org or
+            https://www.bbc.co.uk/news
+          example: google.com
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  domain: google.com
+                  ranked: true
+                  rank: 3
+                  rankBand: top 100
+                  percentile: 100
+                  pageRankPosition: 2
+                  hostsCrawled: 18534
+                  linkRank: 1
+                  linkRankPrevious: 1
+                  linkRankChange: 0
+                  tldRank: 1
+                  referringSubnets: 502106
+                  referringIps: 2152669
+                  rankedDomains: 145593231
+                  dataAsOf:
+                    webGraph: cc-main-2026-sep-oct-nov
+                    webGraphDate: '2026-11-16'
+                    linkRank: '2026-11-28'
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
